@@ -1,0 +1,429 @@
+% !TEX program = pdflatex
+\documentclass[10pt,letterpaper,twocolumn]{article}
+
+% --------------------------------------------------------------------------
+% Engine & Typography Configuration (10pt NewTX / Times Serif + Microtype)
+% Compatible with pdflatex, xelatex, and lualatex
+% --------------------------------------------------------------------------
+\usepackage{iftex}
+\usepackage{amsmath}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+  \usepackage{newtxtext,newtxmath}
+  \usepackage[protrusion=true,expansion=true]{microtype}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+  \usepackage[protrusion=true]{microtype}
+\fi
+
+% --------------------------------------------------------------------------
+% Page Layout & Margins (US Letter, 2-Column Scientific Journal)
+% --------------------------------------------------------------------------
+\usepackage[
+  letterpaper,
+  top=0.75in,
+  bottom=0.75in,
+  left=0.68in,
+  right=0.68in,
+  columnsep=0.25in,
+  headheight=20pt,
+  headsep=0.2in,
+  footskip=0.35in
+]{geometry}
+
+% --------------------------------------------------------------------------
+% Line Spacing & Paragraph Formatting
+% --------------------------------------------------------------------------
+\usepackage{setspace}
+\setstretch{1.05}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+
+% --------------------------------------------------------------------------
+% Colors, Figures, Tables, Lists, and Hyperlinks
+% --------------------------------------------------------------------------
+\usepackage[table]{xcolor}
+\definecolor{accentnavy}{HTML}{1B365D}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{rowtint}{HTML}{F8FAFC}
+\definecolor{linkblue}{HTML}{0F4C81}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{placeins}
+
+% Balanced float placement: keep floats near mention, avoid dense clutter
+\setcounter{topnumber}{1}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{2}
+\setcounter{dbltopnumber}{1}
+\renewcommand{\topfraction}{0.68}
+\renewcommand{\bottomfraction}{0.55}
+\renewcommand{\textfraction}{0.25}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dbltopfraction}{0.55}
+\renewcommand{\dblfloatpagefraction}{0.80}
+\setlength{\floatsep}{12pt plus 3pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\setlength{\dblfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 3pt minus 2pt}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\usepackage{caption}
+\captionsetup{
+  labelfont={bf,color=accentnavy},
+  textfont=normalfont,
+  labelsep=period,
+  font={footnotesize,stretch=1.05},
+  skip=5pt
+}
+\captionsetup[figure]{
+  position=bottom,
+  justification=centering,
+  singlelinecheck=true
+}
+\captionsetup[table]{
+  position=top,
+  justification=centering,
+  singlelinecheck=true
+}
+
+\newcommand{\fignote}[1]{%
+  \par\vspace{3pt}%
+  {\footnotesize\setstretch{1.04}\parbox{0.98\linewidth}{\noindent\textit{Note.} #1}\par}%
+}
+
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=1.4em,
+  label=\textbullet,
+  topsep=2pt,
+  itemsep=1.5pt,
+  parsep=0pt
+}
+\setlist[enumerate]{
+  leftmargin=1.5em,
+  topsep=2pt,
+  itemsep=1.5pt,
+  parsep=0pt
+}
+
+% --------------------------------------------------------------------------
+% Running Headers & Footers
+% --------------------------------------------------------------------------
+\usepackage{fancyhdr}
+
+\fancypagestyle{mainmatter}{%
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\itshape\textcolor{black!70}{Synthesis and Characterization of Methyl Benzoate via Acid-Catalyzed Fischer Esterification}}
+  \fancyhead[R]{\footnotesize\textcolor{black!75}{\thepage}}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+}
+
+% --------------------------------------------------------------------------
+% Compact Numbered Section Headings
+% --------------------------------------------------------------------------
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.10\textheight}
+
+\setcounter{secnumdepth}{3}
+
+\titleformat{\section}
+  {\normalfont\normalsize\bfseries\color{accentnavy}}
+  {\thesection}{0.55em}{}[\nopagebreak\vspace{1.5pt}{\color{rulegray}\titlerule[0.4pt]}\nopagebreak]
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4pt plus 1pt}
+
+\titleformat{\subsection}
+  {\normalfont\small\bfseries\color{accentnavy!90!black}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2.5pt plus 1pt}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=accentnavy,
+  citecolor=accentnavy,
+  urlcolor=linkblue,
+  pdfusetitle
+]{hyperref}
+\urlstyle{same}
+
+\newenvironment{apareferences}{%
+  \par\begingroup
+  \footnotesize\setstretch{1.05}\raggedright%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{3.5pt plus 1pt}%
+  \everypar{\hangindent=1.5em\hangafter=1}%
+}{%
+  \par\endgroup
+}
+
+\title{Synthesis and Characterization of Methyl Benzoate via Acid-Catalyzed Fischer Esterification}
+\author{Jared W. Fleischer}
+\date{}
+
+\begin{document}
+
+\pagestyle{mainmatter}
+\pagenumbering{arabic}
+
+% ==========================================================================
+% FULL-WIDTH TITLE, AUTHOR, ABSTRACT & KEYWORDS BLOCK
+% ==========================================================================
+\twocolumn[{
+\begin{@twocolumnfalse}
+\thispagestyle{plain}
+\begin{center}
+  {\footnotesize\bfseries\scshape\textcolor{accentnavy}{Organic Chemistry Laboratory Technical Report}\par}
+  \vspace{4pt}
+  {\color{accentnavy}\rule{\textwidth}{1.0pt}\par}
+  \vspace{8pt}
+  {\Large\bfseries\color{accentnavy} Synthesis and Characterization of Methyl Benzoate via Acid-Catalyzed Fischer Esterification\par}
+  \vspace{7pt}
+  {\normalsize\bfseries Jared W. Fleischer\par}
+  \vspace{2pt}
+  {\small Department of Chemical Engineering, Kettering University, 1700 University Ave., Flint, MI 48504\par}
+  \vspace{7pt}
+  {\color{rulegray}\rule{\textwidth}{0.5pt}\par}
+\end{center}
+\vspace{4pt}
+\begin{quote}
+\small\setstretch{1.05}
+\noindent\textbf{\color{accentnavy}Abstract---}Methyl benzoate ($\mathrm{C_8H_8O_2}$, $M = 136.15\ \mathrm{g/mol}$) was synthesized via sulfuric-acid-catalyzed Fischer esterification of benzoic acid ($2.03\ \mathrm{g}$, $16.62\ \mathrm{mmol}$) with a $7.4$-fold molar excess of methanol ($5.0\ \mathrm{mL}$, $123.6\ \mathrm{mmol}$) under reflux for $1\ \mathrm{h}$, followed by diethyl ether extraction, aqueous and $0.5\ \mathrm{M}$ $\mathrm{NaHCO_3}$ washing, drying over anhydrous $\mathrm{CaCl_2}$, and rotary evaporation. Stoichiometric evaluation confirmed benzoic acid as the limiting reagent, corresponding to a theoretical yield of $2.263\ \mathrm{g}$ and an isolated liquid yield of $0.154\ \mathrm{g}$ ($6.80\%$, or $\sim 9.2\%$ adjusted for an estimated $\sim 1.5\ \mathrm{g}$ post-spill benzoic acid charge). Product identity and purity were verified by Fourier-transform infrared (FT-IR) spectroscopy, $400\ \mathrm{MHz}$ $^1\mathrm{H}$ nuclear magnetic resonance ($^1\mathrm{H}$-NMR) spectroscopy, thin-layer chromatography (TLC), gas chromatography--mass spectrometry (GC--MS), and refractometry. Neat-film FT-IR confirmed the conjugated aryl ester carbonyl ($\nu(\mathrm{C{=}O}) = 1723.39\ \mathrm{cm^{-1}}$), diagnostic ester $\mathrm{C{-}O}$ stretches ($1276.75$ and $1111.59\ \mathrm{cm^{-1}}$), aromatic $\mathrm{C{=}C}$ bands ($1601.37\text{--}1452.31\ \mathrm{cm^{-1}}$), and methyl $sp^3\ \mathrm{C{-}H}$ stretches ($2952.11\ \mathrm{cm^{-1}}$), with no broad carboxylic acid or alcohol $\mathrm{O{-}H}$ bands. The $^1\mathrm{H}$-NMR spectrum in $\mathrm{CDCl_3}$ matched pure methyl benzoate ($\delta\ 8.04$ [2H, \textit{ortho}], $7.56$ [1H, \textit{para}], $7.44$ [2H, \textit{meta}], $3.92\ \mathrm{ppm}$ [3H, $-\mathrm{OCH_3}$]), with only trace solvent/reference signals ($\mathrm{CHCl_3}$ at $\delta\ 7.26$, $\mathrm{H_2O}$ at $1.63$, trace ether at $1.19$, and $\mathrm{TMS}$ at $0.00\ \mathrm{ppm}$). Silica TLC ($80{:}20$ hexane/ethyl acetate) showed conversion to a product spot at $R_f \approx 0.45$. GC--MS revealed a single major chromatographic component ($t_R \approx 1.82\ \mathrm{min}$) exhibiting the diagnostic electron-ionization fragmentation pattern of methyl benzoate: molecular ion $[\mathrm{M}]^{\bullet+}$ at $m/z = 136.1$, benzoyl acylium base peak $[\mathrm{C_6H_5CO}]^+$ at $m/z = 105.1$, phenyl cation $[\mathrm{C_6H_5}]^+$ at $m/z = 77.1$, and $[\mathrm{C_4H_3}]^+$ at $m/z = 51.1$. The measured refractive index ($n_D = 1.5144$) agreed within $0.13\%$ of the literature value ($n_D^{20} = 1.5164$).
+
+\vspace{4pt}
+\noindent\textbf{\textit{Keywords:}} Fischer esterification, methyl benzoate, benzoic acid, methanol, FT-IR spectroscopy, $^1\mathrm{H}$-NMR spectroscopy, thin-layer chromatography, GC--MS, refractive index
+\end{quote}
+\vspace{2pt}
+{\color{rulegray}\rule{\textwidth}{0.5pt}\par}
+\vspace{10pt}
+\end{@twocolumnfalse}
+}]
+
+% ==========================================================================
+% 1. INTRODUCTION
+% ==========================================================================
+\section{Introduction}
+
+Fischer esterification is a classic acid-catalyzed nucleophilic acyl substitution reaction in which a carboxylic acid reacts with an alcohol to generate an ester and water (Williamson \& Masters, 2017). In the synthesis of methyl benzoate from benzoic acid and methanol using concentrated sulfuric acid as catalyst, the reversible equilibrium is written as
+\begin{equation}\label{eq:fischer_rxn}
+  \mathrm{C_6H_5COOH} + \mathrm{CH_3OH}
+  \underset{\Delta}{\overset{\mathrm{H_2SO_4}}{\rightleftharpoons}}
+  \mathrm{C_6H_5COOCH_3} + \mathrm{H_2O}\,.
+\end{equation}
+Because the equilibrium constant for esterification of benzoic acid with primary alcohols is modest ($K_{\mathrm{eq}} \approx 3\text{--}4$), an equimolar feed yields only partial conversion. Employing a large molar excess of inexpensive methanol shifts the equilibrium strongly toward methyl benzoate in accordance with Le~Chatelier's principle. Protonation of the benzoic acid carbonyl oxygen by $\mathrm{H_2SO_4}$ increases the electrophilicity of the acyl carbon, enabling nucleophilic attack by methanol to form a tetrahedral intermediate; subsequent proton transfer and elimination of water regenerate the acid catalyst and furnish the aryl ester.
+
+Following reflux, liquid--liquid extraction into diethyl ether separates the organic ester from sulfuric acid, excess methanol, and water, while washing with aqueous sodium bicarbonate ($\mathrm{NaHCO_3}$) deprotonates any unreacted benzoic acid into water-soluble sodium benzoate ($\mathrm{C_6H_5COO^-Na^+}$), ensuring clean chemical isolation of liquid methyl benzoate ($\mathrm{mp}\ -12\,^\circ\mathrm{C}$, $\mathrm{bp}\ 199\,^\circ\mathrm{C}$). The objectives of this investigation were (1)~to synthesize and purify methyl benzoate from benzoic acid and methanol via Fischer esterification, (2)~to evaluate reaction stoichiometry and gravimetric yield, and (3)~to characterize product identity and purity by FT-IR, $^1\mathrm{H}$-NMR, TLC, GC--MS, and refractive index measurement.
+
+% ==========================================================================
+% 2. EXPERIMENTAL METHOD
+% ==========================================================================
+\section{Experimental Method}
+
+\subsection{Synthesis, Extraction, and Isolation}
+
+Benzoic acid ($2.03\ \mathrm{g}$, $16.62\ \mathrm{mmol}$) and methanol ($5.0\ \mathrm{mL}$, $3.96\ \mathrm{g}$, $123.6\ \mathrm{mmol}$) were charged to a $25\ \mathrm{mL}$ round-bottom flask and cooled in an ice bath (Williamson \& Masters, 2017). Concentrated sulfuric acid ($0.7\ \mathrm{mL}$) was pipetted slowly down the inner wall of the cooled flask; the mixture was swirled gently and allowed to warm to room temperature. A boiling chip was added, the flask was fitted to a reflux condenser, and the reaction mixture was refluxed gently for $1\ \mathrm{h}$.
+
+After cooling to room temperature, the reaction mixture was decanted into a $100\ \mathrm{mL}$ separatory funnel containing $10\ \mathrm{mL}$ of deionized (DI) water. The reaction flask was rinsed with $10\ \mathrm{mL}$ of diethyl ether, which was transferred into the funnel. The biphasic mixture was shaken thoroughly and the denser lower aqueous layer was drained. The organic ether layer was washed sequentially with: (1)~an additional $10\ \mathrm{mL}$ of DI water, (2)~$10\ \mathrm{mL}$ of $0.5\ \mathrm{M}$ aqueous $\mathrm{NaHCO_3}$ with frequent venting to release evolved $\mathrm{CO_2}$ gas, and (3)~$\sim 10\ \mathrm{mL}$ of saturated aqueous $\mathrm{NaCl}$ (brine), carefully draining the lower aqueous phase (erring slightly on the side of sacrificing a trace of ether rather than carrying over brine).
+
+The washed ether extract was transferred to an Erlenmeyer flask and dried over anhydrous calcium chloride ($\mathrm{CaCl_2}$) pellets until newly added pellets remained free-flowing without clumping, standing for $10\ \mathrm{min}$. The dried ether solution was decanted into a tared round-bottom flask, and diethyl ether was removed under reduced pressure using a rotary evaporator to afford liquid methyl benzoate ($0.154\ \mathrm{g}$).
+
+\subsection{Analytical Characterization and Instrumentation}
+
+Isolated product identity, purity, and physical constants were evaluated using five techniques:
+\begin{enumerate}
+  \item \textbf{FT-IR Spectroscopy:} Three to four drops of neat liquid product were pressed into a thin liquid film between two polished $\mathrm{NaCl}$ salt plates, mounted in the sample holder, and scanned ($4000\text{--}500\ \mathrm{cm^{-1}}$) on a Thermo Scientific Nicolet~6700 FT-IR spectrometer running OMNIC software (version~7.4.127).
+  \item \textbf{$^1\mathrm{H}$-NMR Spectroscopy:} Approximately two drops of product were dissolved in $\sim 1\ \mathrm{mL}$ of deuterated chloroform ($\mathrm{CDCl_3}$) containing $\mathrm{TMS}$, inspected to verify complete dissolution without suspended precipitate (any undissolved solids would require micro-filtration through glass wool prior to transfer to avoid field inhomogeneity), transferred into a clean NMR tube, mixed by inversion, checked for appropriate fill depth using a depth gauge, and analyzed on a Varian $400\ \mathrm{MHz}$ NMR spectrometer operating on VNMR (version~4.2, Rev.~A).
+  \item \textbf{Thin-Layer Chromatography (TLC):} A developing chamber was lined with filter paper and equilibrated with $10\ \mathrm{mL}$ of $80{:}20\ \mathrm{(v/v)}$ hexane/ethyl acetate mobile phase. Silica gel TLC plates ($254\ \mathrm{nm}$ fluorescent indicator) were spotted at the pencil origin with starting reactant and reaction/product aliquots, developed until the solvent front neared the top edge, marked, air-dried, and examined under short-wave UV light ($254\ \mathrm{nm}$).
+  \item \textbf{Gas Chromatography--Mass Spectrometry (GC--MS):} Serial dilutions were prepared using spectroscopic-grade methanol: two drops of sample were mixed into $2\ \mathrm{mL}$ of methanol, two drops of that solution were transferred into a second $2\ \mathrm{mL}$ methanol vial, and two drops of the second dilution were transferred into $1\ \mathrm{mL}$ of methanol in an autosampler vial. A $1\ \mu\mathrm{L}$ aliquot was injected into an Agilent 6890~Series GC coupled to an Agilent 5973~Network Mass Selective Detector (electron ionization, EI) operating under MSD ChemStation software (version~E.02.02.1431).
+  \item \textbf{Refractive Index (RI):} A small drop of neat liquid product was placed between the measuring and illuminating prisms of a manual Abbe-type optical refractometer (no computer software required). The coarse adjustment knob was tuned to sharpen the light--dark boundary line, and the fine adjustment knob was adjusted until the boundary bisected the ocular crosshairs, yielding the experimental refractive index $n_D$.
+\end{enumerate}
+
+% ==========================================================================
+% 3. RESULTS AND DISCUSSION
+% ==========================================================================
+\section{Results and Discussion}
+
+\subsection{Reaction Stoichiometry and Gravimetric Yield}
+
+Under Equation~\eqref{eq:fischer_rxn}, $1\ \mathrm{mol}$ of benzoic acid ($M = 122.12\ \mathrm{g/mol}$) reacts with $1\ \mathrm{mol}$ of methanol ($M = 32.04\ \mathrm{g/mol}$, $\rho = 0.792\ \mathrm{g/mL}$) to afford $1\ \mathrm{mol}$ of methyl benzoate ($M = 136.15\ \mathrm{g/mol}$). Table~\ref{tab:fischer_stoich} details the stoichiometric mass balance and corrected percent yield.
+
+\begin{table}[tb]
+  \centering
+  \caption{Reagent Stoichiometry and Yield for Methyl Benzoate Synthesis}
+  \label{tab:fischer_stoich}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{4pt}
+  \footnotesize
+  \begin{tabularx}{\columnwidth}{@{}L{1.15in}R{0.42in}R{0.55in}R{0.42in}Y@{}}
+    \toprule
+    \textbf{Species} & \textbf{$M$} & \textbf{Amt.} & \textbf{mmol} & \textbf{Role} \\
+    \midrule
+    Benzoic acid & 122.12 & $2.03\ \mathrm{g}$ & 16.62 & Limiting ($1.0\times$) \\
+    \rowcolor{rowtint} Methanol & 32.04 & $5.0\ \mathrm{mL}$ & 123.60 & Excess ($7.4\times$) \\
+    \midrule
+    Me.\ benz.\ (theo.) & 136.15 & $2.263\ \mathrm{g}$ & 16.62 & Theoretical \\
+    \rowcolor{rowtint} Me.\ benz.\ (isol.) & 136.15 & $0.154\ \mathrm{g}$ & 1.13 & \textbf{Yield: $\mathbf{6.80\%}$}$^\dagger$ \\
+    \bottomrule
+  \end{tabularx}
+  \fignote{$\dagger$ $0.154 / 2.263 = 6.80\%$ (original $7.6\%$ divided $0.154 / 2.03$ without molar-mass conversion). Adjusting for $\sim 0.5\ \mathrm{g}$ transfer spill ($\sim 1.5\ \mathrm{g}$ net acid; theoretical $1.672\ \mathrm{g}$) gives $9.2\%$.}
+\end{table}
+
+The isolated mass of $0.154\ \mathrm{g}$ corresponds to a corrected yield of $6.80\%$ based on the nominal $2.03\ \mathrm{g}$ benzoic acid charge (or $9.2\%$ relative to an estimated $\sim 1.5\ \mathrm{g}$ retained after initial transfer spillage). While the original draft attributed much of the remaining loss to water washing, methyl benzoate is only sparingly soluble in water ($\sim 2.1\ \mathrm{g/L}$ at $20\,^\circ\mathrm{C}$, corresponding to at most $\sim 40\ \mathrm{mg}$ across $20\ \mathrm{mL}$ of water). Consequently, the low isolated yield is more plausibly governed by (1)~the initial benzoic acid spill, (2)~incomplete approach to esterification equilibrium within a $1\ \mathrm{h}$ reflux (where unreacted benzoic acid is subsequently removed during $\mathrm{NaHCO_3}$ extraction), (3)~deliberate sacrifice of ether phase at the brine interface and retention on anhydrous $\mathrm{CaCl_2}$ pellets during decantation, and (4)~partial evaporative loss of methyl benzoate during rotary evaporation under vacuum.
+
+\subsection{FT-IR Spectroscopic Characterization}
+
+The neat liquid-film FT-IR spectrum of the isolated methyl benzoate (Figure~\ref{fig:fischer_ir}) exhibits every hallmark vibrational mode of an aromatic methyl ester.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=0.96\columnwidth]{fischer_fig01_ir_spectrum.png}
+  \caption{Neat Liquid-Film FT-IR Spectrum of Synthesized Methyl Benzoate}
+  \label{fig:fischer_ir}
+  \fignote{Recorded between $\mathrm{NaCl}$ salt plates on a Thermo Scientific Nicolet~6700 FT-IR spectrometer (OMNIC~7.4.127).}
+\end{figure}
+
+Together, the intense conjugated ester carbonyl stretch at $1723.39\ \mathrm{cm^{-1}}$, the coupled ester $\mathrm{C{-}O}$ stretches at $1276.75$ and $1111.59\ \mathrm{cm^{-1}}$, and the methyl $sp^3\ \mathrm{C{-}H}$ stretch at $2952.11\ \mathrm{cm^{-1}}$ unambiguously identify liquid methyl benzoate. Crucially, the spectrum lacks the broad hydrogen-bonded carboxylic acid $\mathrm{O{-}H}$ envelope ($2500\text{--}3300\ \mathrm{cm^{-1}}$) characteristic of benzoic acid as well as any broad alcohol/water $\mathrm{O{-}H}$ absorption ($3200\text{--}3550\ \mathrm{cm^{-1}}$), demonstrating that bicarbonate washing and $\mathrm{CaCl_2}$ drying removed both residual acid and moisture effectively. Complete diagnostic band assignments are compiled in Table~\ref{tab:fischer_ir}.
+
+\begin{table}[tb]
+  \centering
+  \caption{Diagnostic FT-IR Absorption Bands of Methyl Benzoate}
+  \label{tab:fischer_ir}
+  \renewcommand{\arraystretch}{1.13}
+  \setlength{\tabcolsep}{4pt}
+  \footnotesize
+  \begin{tabularx}{\columnwidth}{@{}L{0.92in}L{0.95in}Y@{}}
+    \toprule
+    \textbf{$\tilde{\nu}$ ($\mathrm{cm^{-1}}$)} & \textbf{Assignment} & \textbf{Significance} \\
+    \midrule
+    3429.33 (w) & $2\nu_{\mathrm{C{=}O}}$ overtone & No broad $\mathrm{O{-}H}$ ($2500\text{--}3550\ \mathrm{cm^{-1}}$). \\
+    \rowcolor{rowtint} 3064, 3033 & Ar $sp^2\ \mathrm{C{-}H}$ str. & Benzene ring protons. \\
+    2952, 2905, 2844 & Methyl $sp^3\ \mathrm{C{-}H}$ & Ester $-\mathrm{OCH_3}$ group. \\
+    \rowcolor{rowtint} 1723.39 (vs) & Ester $\mathrm{C{=}O}$ str. & Conjugated aryl ester. \\
+    1601--1452 & Ar $\mathrm{C{=}C}$ str. & Monosubstituted aryl ring. \\
+    \rowcolor{rowtint} 1277, 1112 (s) & Ester $\mathrm{C{-}O}$ str. & Hallmark benzoate bands. \\
+    710.76 (vs) & Ar $\mathrm{C{-}H}$ OOP & Monosubstituted phenyl. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{$^1\mathrm{H}$-NMR Spectroscopic Analysis}
+
+The $400\ \mathrm{MHz}$ $^1\mathrm{H}$-NMR spectrum in $\mathrm{CDCl_3}$ (Figure~\ref{fig:fischer_nmr}) confirms the structure and high purity of methyl benzoate across all four chemically distinct proton environments.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\columnwidth]{fischer_fig02_nmr_spectrum.png}
+  \caption{$400\ \mathrm{MHz}$ $^1\mathrm{H}$-NMR Spectrum of Synthesized Methyl Benzoate in $\mathrm{CDCl_3}$}
+  \label{fig:fischer_nmr}
+  \fignote{Acquired on a Varian $400\ \mathrm{MHz}$ spectrometer (\texttt{ORG\_II\_JWF\_P29\_NMR.esp}). Signals \textbf{C}, \textbf{A}, \textbf{B}, and \textbf{D} correspond to \textit{ortho}-Ar, \textit{para}-Ar, \textit{meta}-Ar, and $-\mathrm{OCH_3}$ protons, respectively.}
+\end{figure}
+
+Normalized integrations per proton ($0.97$, $1.06$, $1.08$, and $1.03$; Table~\ref{tab:fischer_nmr}) closely match unity across the $2{:}1{:}2{:}3$ proton ratio expected for methyl benzoate. The sharp three-proton singlet at $\delta\ 3.92\ \mathrm{ppm}$ is diagnostic of the deshielded methoxy ester group ($-\mathrm{COOCH_3}$), while the electron-withdrawing ester carbonyl deshields the two \textit{ortho} aromatic protons downfield to $\delta\ 8.04\ \mathrm{ppm}$. Notably, the small singlet at $\delta\ 7.26\ \mathrm{ppm}$ is the standard residual protio-chloroform ($\mathrm{CHCl_3}$) solvent signal in $\mathrm{CDCl_3}$---not benzoic acid (whose carboxylic acid proton resonates far downfield at $\delta \approx 11\text{--}12\ \mathrm{ppm}$). Only trace moisture ($\delta\ 1.63\ \mathrm{ppm}$) and residual diethyl ether ($\delta\ 1.19\ \mathrm{ppm}$) are present alongside $\mathrm{TMS}$ ($\delta\ 0.00\ \mathrm{ppm}$), confirming high chemical purity.
+
+\begin{table}[tb]
+  \centering
+  \caption{$^1\mathrm{H}$-NMR Assignments of Methyl Benzoate ($400\ \mathrm{MHz}$, $\mathrm{CDCl_3}$)}
+  \label{tab:fischer_nmr}
+  \renewcommand{\arraystretch}{1.13}
+  \setlength{\tabcolsep}{3.5pt}
+  \footnotesize
+  \begin{tabularx}{\columnwidth}{@{}C{0.26in}L{0.58in}C{0.38in}R{0.34in}Y@{}}
+    \toprule
+    \textbf{Sig.} & \textbf{$\delta$ (ppm)} & \textbf{Mult.} & \textbf{Int./H} & \textbf{Assignment} \\
+    \midrule
+    C & 8.04 & m & 0.97 & 2H, \textit{ortho}-Ar ($\mathrm{H_{2a}, H_{6a}}$) \\
+    \rowcolor{rowtint} A & 7.56 & m & 1.06 & 1H, \textit{para}-Ar ($\mathrm{H_{4a}}$) \\
+    B & 7.44 & m & 1.08 & 2H, \textit{meta}-Ar ($\mathrm{H_{3a}, H_{5a}}$) \\
+    \rowcolor{rowtint} D & 3.92 & s & 1.03 & 3H, $-\mathrm{OCH_3}$ \\
+    \midrule
+    --- & 7.26 & s & --- & Residual $\mathrm{CHCl_3}$ solvent \\
+    \rowcolor{rowtint} --- & 1.63, 1.19 & s, m & --- & Trace $\mathrm{H_2O}$, ether; TMS ($0.00$) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Thin-Layer Chromatography (TLC)}
+
+Figure~\ref{fig:fischer_tlc} displays the UV-illuminated silica TLC plate developed in $80{:}20\ \mathrm{(v/v)}$ hexane/ethyl acetate, oriented upright with the spotting origin at the bottom and the solvent front at the top.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[height=2.0in]{fischer_fig03_tlc_plate.jpg}
+  \caption{UV-Visualized Silica TLC Plate Monitoring Conversion of Benzoic Acid to Methyl Benzoate}
+  \label{fig:fischer_tlc}
+  \fignote{Mobile phase: $80{:}20\ \mathrm{(v/v)}$ hexane/ethyl acetate; visualized at $254\ \mathrm{nm}$ (rotated upright so origin is at bottom, solvent front at top, and reaction progress runs left-to-right).}
+\end{figure}
+
+Using the retention factor definition $R_f = d_{\mathrm{analyte}} / d_{\mathrm{solvent\ front}}$, the synthesized methyl benzoate migrated to $R_f \approx 0.45$ in the middle and right lanes. In contrast, the far-left reactant lane (benzoic acid) exhibited no spot at $R_f = 0.45$ and instead formed an elongated low-$R_f$ streak near the baseline due to strong hydrogen-bonding interactions between its polar carboxylic acid group and the polar silica stationary phase. Moving left to right across the plate, the product spot at $R_f \approx 0.45$ intensifies while the low-$R_f$ benzoic acid streak diminishes, directly illustrating progression from polar starting acid to less-polar methyl benzoate ester.
+
+\subsection{GC--MS Characterization}
+
+Gas chromatography--mass spectrometry confirmed both diagnostic electron-ionization fragmentation and chromatographic homogeneity of methyl benzoate. Figure~\ref{fig:fischer_gcms_ms} presents the electron-ionization (EI) mass spectrum averaged across the eluting peak ($t_R = 1.795\text{--}1.823\ \mathrm{min}$).
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=0.96\columnwidth]{fischer_fig04_gcms_mass.png}
+  \caption{Electron-Ionization (EI) Mass Spectrum of Synthesized Methyl Benzoate ($t_R = 1.795\text{--}1.823\ \mathrm{min}$)}
+  \label{fig:fischer_gcms_ms}
+  \fignote{Recorded on an Agilent 6890/5973 GC--MS system (\texttt{ORGO\_2\_JWF\_P31\_GCMS\_METHYLBENZOATE.D}).}
+\end{figure}
+
+In the EI mass spectrum, the highest-mass significant peak at $m/z = 136.1$ corresponds to the intact molecular ion $[\mathrm{M}]^{\bullet+}$ ($\mathrm{C_8H_8O_2^{\bullet+}}$, calculated monoisotopic $m/z = 136.05$, average molar mass $136.15\ \mathrm{g/mol}$). Importantly, $m/z = 136.1$ is the molecular ion rather than the base peak; the true base peak ($100\%$ relative abundance, $\sim 8.2 \times 10^6$ counts) occurs at $m/z = 105.1$, corresponding to the resonance-stabilized benzoyl acylium cation $[\mathrm{C_6H_5C{\equiv}O}]^+$ formed via $\alpha$-cleavage loss of a methoxy radical ($-\cdot\mathrm{OCH_3}$, $\Delta m = 31\ \mathrm{Da}$). Subsequent decarbonylation ($-\mathrm{CO}$, $\Delta m = 28\ \mathrm{Da}$) produces the strong phenyl cation peak at $m/z = 77.1$ ($[\mathrm{C_6H_5}]^+$), which further fragments by loss of acetylene ($-\mathrm{C_2H_2}$, $\Delta m = 26\ \mathrm{Da}$) to yield $[\mathrm{C_4H_3}]^+$ at $m/z = 51.1$. This four-peak signature ($m/z\ 136.1, 105.1, 77.1, 51.1$) is a textbook match for methyl benzoate.
+
+To evaluate chromatographic homogeneity, the zoomed total ion chromatogram (TIC) across $t_R = 1.71\text{--}1.96\ \mathrm{min}$ is presented in Figure~\ref{fig:fischer_gcms_tic}.
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=0.96\columnwidth]{fischer_fig05_gcms_tic.png}
+  \caption{Total Ion Chromatogram (TIC) of Dilute Methyl Benzoate Across $t_R = 1.71\text{--}1.96\ \mathrm{min}$}
+  \label{fig:fischer_gcms_tic}
+  \fignote{Single major eluting peak centered near $t_R \approx 1.82\ \mathrm{min}$; slight peak fronting/splitting reflects high column sample loading ($\sim 6.7 \times 10^7$ counts).}
+\end{figure}
+
+A single major analyte elutes at $t_R \approx 1.82\ \mathrm{min}$, with slight fronting/splitting attributable to column overloading at $\sim 6.7 \times 10^7$ total ion counts. While GC--MS cannot prove absolute ``$100\%$'' purity---because volatile solvents elute during the MS solvent delay and nonvolatile salts do not volatilize---the absence of secondary eluting peaks across the chromatographic window corroborates high volatile organic purity.
+
+\subsection{Refractive Index Determination}
+
+The experimental refractive index of the isolated liquid product was measured as $n_D = 1.5144$, which lies within $0.0020$ ($0.13\%$ relative difference) of the accepted literature value for pure methyl benzoate, $n_D^{20} = 1.5164$ at $20\,^\circ\mathrm{C}$ (Williamson \& Masters, 2017). Because the refractive index of organic liquids decreases linearly with temperature by approximately $-4.5 \times 10^{-4}\ {^\circ\mathrm{C}^{-1}}$, an ambient laboratory temperature of $23\text{--}25\,^\circ\mathrm{C}$ alone accounts for a decrease of roughly $-0.0014$ to $-0.0023$ relative to the $20\,^\circ\mathrm{C}$ reference value, supplemented by minor crosshair alignment uncertainty and trace residual diethyl ether ($n_D^{20} = 1.3526$) detected in $^1\mathrm{H}$-NMR.
+
+% ==========================================================================
+% 4. CONCLUSION
+% ==========================================================================
+\section{Conclusion}
+
+Methyl benzoate was successfully synthesized from benzoic acid and excess methanol via sulfuric-acid-catalyzed Fischer esterification and isolated as a high-purity liquid following bicarbonate neutralization, $\mathrm{CaCl_2}$ drying, and rotary evaporation. Although the isolated mass of $0.154\ \mathrm{g}$ represented a low corrected yield of $6.80\%$ relative to the $2.03\ \mathrm{g}$ benzoic acid charge ($9.2\%$ adjusted for initial transfer spillage), five independent analytical techniques confirmed product identity and purity. Neat-film FT-IR verified the conjugated ester carbonyl ($1723.39\ \mathrm{cm^{-1}}$), benzoate $\mathrm{C{-}O}$ stretches ($1276.75$ and $1111.59\ \mathrm{cm^{-1}}$), and complete removal of unreacted benzoic acid and moisture. $^1\mathrm{H}$-NMR ($400\ \mathrm{MHz}$, $\mathrm{CDCl_3}$) displayed the expected $2{:}1{:}2{:}3$ proton ratio ($\delta\ 8.04, 7.56, 7.44, 3.92\ \mathrm{ppm}$) with only trace solvent signals ($\mathrm{CHCl_3}$, $\mathrm{H_2O}$, ether). TLC ($R_f \approx 0.45$) confirmed ester formation from polar benzoic acid, GC--MS verified a single major component with the textbook methyl benzoate EI fragmentation cascade ($m/z\ 136.1, 105.1, 77.1, 51.1$), and the measured refractive index ($n_D = 1.5144$) closely matched the $20\,^\circ\mathrm{C}$ literature constant ($1.5164$).
+
+% ==========================================================================
+% ACKNOWLEDGMENTS
+% ==========================================================================
+\section*{Acknowledgments}
+
+This organic chemistry technical report presents the sulfuric-acid-catalyzed Fischer esterification synthesis, liquid--liquid extraction, and multi-modal spectroscopic, chromatographic, and refractometric characterization of methyl benzoate, developed in the Department of Chemical Engineering and Materials Science at Kettering University. Sincere gratitude is extended to Dr.\ Montserrat Rabago-Smith, Associate Professor of Chemistry at Kettering University, for her guidance and feedback throughout the development of this report, and to Michael Stogsdill for his assistance with spectroscopic and chromatographic instrumentation. Special recognition is extended to Kenneth L.\ Williamson and Katherine M.\ Masters for establishing the microscale organic synthesis and characterization protocols that formed the experimental framework for this investigation.
+
+% ==========================================================================
+% REFERENCES
+% ==========================================================================
+\section*{References}
+\begin{apareferences}
+Williamson, K. L., \& Masters, K. M. (2017). \textit{Macroscale and microscale organic experiments} (7th ed.). Cengage Learning.
+\end{apareferences}
+
+\end{document}
